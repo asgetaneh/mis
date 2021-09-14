@@ -1,0 +1,186 @@
+{% if initiatives is defined %}
+	<div class="col-md-12 col-sm-12 widget-container-col" id="widget-container-col-8">
+		<div class="widget-box widget-color-blue" id="widget-box-8">
+			<div class="widget-header">
+				<h5 class="widget-title bigger lighter">
+					<strong>Recommended Initiatives</strong>
+				</h5>
+				<div class="widget-toolbar"></div>
+				<div class="widget-toolbar">
+					<span class="badge badge-info">
+						{% trans %}Total{% endtrans %}
+						:{{initiatives|length}}
+						<strong></strong>
+					</span>
+				</div>
+			</div>
+			<div class="widget-body">
+				<div class="widget-toolbox" id="widget-toolbox-1">
+					<div class="btn-toolbar">
+						<div class="btn-group"></div>
+
+
+					</div>
+				</div>
+				<div class="widget-main padding-16">
+					<div class="row">
+						<div class="search-area col-md-12">
+							<div>
+								{# <form action="" class="form-inline" method="get">
+																																																																																																																																												<div class="form-group">
+																																																																																																																																													<input type="text">
+																																																																																																																																												</div>
+																																																																																																																																												<div class="form-group">
+																																																																																																																																													<input type="text">
+																																																																																																																																												</div>
+																																																																																																																																			
+																																																																																																																																			
+																																																																																																																																												<div class="form-group"><input type="button" value="submit"></div>
+																																																																																																																																			
+																																																																																																																																											</form> #}
+
+							</div>
+							<div
+								class="pull-left">{# <form class="form-inline" method="post" style="display:inline;">
+																																																																																																																																																	
+																																																																																																																																																										<div class="input-group">
+																																																																																																																																																											<input type="text" class="form-control" name="search" placeholder="search"/>
+																																																																																																																																																											<div class="input-group-btn">
+																																																																																																																																																												<button type="submit" class="btn btn-default no-border btn-sm">
+																																																																																																																																																													<i class="ace-icon fa fa-search icon-on-right bigger-110"></i>
+																																																																																																																																																												</button>
+																																																																																																																																																											</div>
+																																																																																																																																																										</div>
+																																																																																																																																																									</form> #}
+
+							</div>
+
+
+							<div class="pull-right">
+								<div class="widget-toolbar no-border">
+
+
+									<button class="btn btn-sm btn-round btn-bold btn-white bigger btn-default dropdown-toggle" data-toggle="dropdown">
+										<b class="text-primary">Action</b>
+										<i class="ace-icon fa fa-chevron-down icon-on-right"></i>
+									</button>
+
+									<ul class="dropdown-menu dropdown-yellow dropdown-menu-right dropdown-caret">
+										<li>
+											<a href="#" id="suitablebutton">
+												<i class="ace-icon fa fa-stop green"></i>
+												Select As Suitable</a>
+
+										</li>
+									
+
+
+									</ul>
+								</div>
+
+							</div>
+						</div>
+                        	<form action="{{path('plan_index')}}" id="initiative_form" method="get">
+								<input type="hidden" name="planyear" value="{{planyear.id}}">
+								<input type="hidden" name="office" value="{{pricipaloffice.id}}">
+							</form>
+
+						<div class="table-responsive col-md-12" style="margin-top:20px;">
+						
+
+
+							<table id="dynamic-table" class="table table-striped table-bordered table-hover">
+
+
+								<thead>
+									<tr>
+										<th class="center">
+											<label class="pos-rel">
+												<input type="checkbox" class="ace"/>
+												<span class="lbl"></span>
+											</label>
+										</th>
+										{# <th>#</th> #}
+										<th>{% trans %}Name{% endtrans %}</th>
+
+										<th>{% trans %}Weight{% endtrans %}</th>
+
+										<th>{% trans %}Description{% endtrans %}</th>
+										<th>{% trans %}actions{% endtrans %}</th>
+									</tr>
+								</thead>
+
+								<tbody>
+									{# {% set count =  initiatives.getItemNumberPerPage() * (initiatives.getCurrentPageNumber() -1) %} #}
+									{% set count = 0 %}
+
+									{% for initiative in initiatives %}
+										<tr>
+											{% set count = count+1 %}
+
+
+										
+											<td class="center">
+												<label class="pos-rel">
+													<input type="checkbox" name="initiative[]" value="{{initiative.id}}" form="initiative_form" class="ace" />
+													<span class="lbl"></span>
+												</label>
+											</td>
+											{# <td>{{count}}
+																						
+																																		</td> #}
+											<td>{{ initiative.name }}</td>
+											<td>{{ initiative.weight }}</td>
+
+
+											<td>{{ initiative.description|raw}}</td>
+											<td>
+												<a href="{{ path('initiative_show', {'id': initiative.id}) }}" class="btn btn-primary btn-sm">
+													<i class="fa fa-eye"></i>
+												</a>
+
+
+											</td>
+										</tr>
+									{% else %}
+										<tr>
+											<td colspan="8">no records found</td>
+										</tr>
+									{% endfor %}
+
+
+								</tbody>
+
+							</table>
+							{# <div class="pull-right" id="">{{ knp_pagination_render(initiatives) }}</div> #}
+
+						</div>
+					</div>
+
+
+				</div>
+			</div>
+		</div>
+	</div>
+	<script src="{{asset('assets/assets/js/jquery-2.1.4.min.js')}}"></script>
+	<script>
+		$(function () {
+         /*$('#checkall').click(function () {
+var $chk = $(':checkbox');
+$chk.prop('checked', $(this).is(':checked'));
+
+$('#suitablebutton').click(function () {
+
+$('#initiative_form').submit();
+})
+
+})*/
+
+
+
+
+});
+	</script>
+
+
+{% endif %}
