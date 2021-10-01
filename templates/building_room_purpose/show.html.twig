@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}BuildingRoomPurpose{% endblock %}
+
+{% block body %}
+    <h1>BuildingRoomPurpose</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ building_room_purpose.id }}</td>
+            </tr>
+            <tr>
+                <th>Name</th>
+                <td>{{ building_room_purpose.name }}</td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>{{ building_room_purpose.description }}</td>
+            </tr>
+            <tr>
+                <th>Created_at</th>
+                <td>{{ building_room_purpose.createdAt ? building_room_purpose.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Updated_at</th>
+                <td>{{ building_room_purpose.updatedAt ? building_room_purpose.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('building_room_purpose_index') }}">back to list</a>
+
+    <a href="{{ path('building_room_purpose_edit', {'id': building_room_purpose.id}) }}">edit</a>
+
+    {{ include('building_room_purpose/_delete_form.html.twig') }}
+{% endblock %}

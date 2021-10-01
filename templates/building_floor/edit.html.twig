@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit BuildingFloor{% endblock %}
+
+{% block body %}
+    <h1>Edit BuildingFloor</h1>
+
+    {{ include('building_floor/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('building_floor_index') }}">back to list</a>
+
+    {{ include('building_floor/_delete_form.html.twig') }}
+{% endblock %}

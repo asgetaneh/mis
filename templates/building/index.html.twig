@@ -1,0 +1,253 @@
+{% extends "base.html.twig" %}
+{% block subTitle %}
+    <li class="">
+        <a href="#">{% trans %}EMIS{% endtrans %}</a>
+    </li>
+    <li class="active">
+        <a href="{{ path('building_index')}}">{% trans %}Building{% endtrans %}</a>
+    </li>
+{% endblock %}
+{% block body %}
+
+    <div class="row">
+        <div class="col-md-12 col-sm-12 widget-container-col" id="widget-container-col-8">
+            <div class="widget-box widget-color-blue" id="widget-box-8">
+                <div class="widget-header">
+                    <h5 class="widget-title bigger lighter">
+                        <strong> {% trans %} Building{% endtrans %}</strong>
+                    </h5>
+                     <div class="widget-toolbar"></div>
+                     <div class="widget-toolbar">
+                        <span class="badge badge-info">
+                            {% trans %}Total{% endtrans %}
+                            :
+                            <strong>{{buildings|length}}</strong>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="widget-body">
+                    <div class="widget-toolbox" id="widget-toolbox-1">
+                        <div class="btn-toolbar">
+                            <div class="btn-group">
+                                {% if is_granted('ad_gol') %}
+
+
+                                    <a class="btn btn-primary btn-sm btn-white btn-round" data-toggle="modal" data-target="#myModal">
+                                        <i class="ace-icon fa fa-plus bigger-110 blue"></i>
+                                        {% trans %}
+                                            Add new{% endtrans %}</a>
+                                            <a  class="btn btn-info btn-sm btn-white btn-round pull-right" href="{{ path('building_floor_index') }}"> <i class="ace-icon fa fa fa-building-o  bigger-110 blue"></i>Building Floor</a>
+                                            {% endif %}
+                                                {# <form class="form-inline" method="post" style="display:inline;">
+                                                        <input type="hidden" name="nonapplicable" value="nonapp"/>
+                                                        <button type="submit" class="btn btn-warning btn-sm btn-white btn-round">
+                                                                <i class="ace-icon fa fa-times bigger-110 red2"></i>
+                                                                {% trans %}
+                                                                None Applicable Goals{% endtrans %}</button>
+                                                </form> #}
+
+
+                                        </div>
+
+
+                                    </div>
+                                </div>
+
+                                <div class="widget-main padding-16">
+
+                                    <div class="table-responsive">
+                                        <form class="form-inline" method="post" style="display:inline;">
+
+                                            <div class="input-group">
+                                                <input type="text" class="form-control" name="search" placeholder="search"/>
+                                                <div class="input-group-btn">
+                                                    <button type="submit" class="btn btn-default no-border btn-sm">
+                                                        <i class="ace-icon fa fa-search icon-on-right bigger-110"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </form>
+
+                                        <table class="table table-striped table-bordered table-hover" style="margin-top:10px;">
+                                            <thead>
+                                                <tr>
+                                                    <th>#</th>
+                                                    <th>Name</th>
+                                                    <th>Code</th>
+                                                    <th>Number of floor</th>
+                                                    <th> Rooms</th>
+                                                    <th>Area(m2)</th>
+                                                    <th>Location</th>
+                                                    <th>Gps Location</th>
+                                                    <th>actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% set count =  buildings.getItemNumberPerPage() * (buildings.getCurrentPageNumber() -1) %}
+
+                                                {% for mybuilding in totalbuildings %}
+                                                {#<pre>
+                                                        {{ dump(mybuilding.BuildingRoom) }}
+                                                </pre>#}
+                                                    <tr> 
+                                                        {% set count = count + 1 %}
+                                                        <td>{{count }}</td>
+                                                        <td>{{ mybuilding.getname() }}</td>
+                                                        <td>{{ mybuilding.code }}</td>
+                                                        <td>{{ mybuilding.numberOfFloor }}</td>
+                                                        <td>
+                                                             <a title="view list of rooms" style="margin-bottom:5px;" href="{{  path('building_room_in_building', {'building': mybuilding.id}) }}">
+                                                               {{ mybuilding.buildingRoom|length }}
+                                                            </a>
+                                                        </td>
+                                                        <td>
+                                                               {% set room_area = 0 %}
+                                                               
+                                                            {% for room in mybuilding.buildingRoom %}
+                                                                {% if  room.buildingFloor and room.buildingFloor.code==1 %}
+                                                                    {% set room_area = room_area + room.area %}
+                                                                {% endif %}
+                                                            {% endfor %}
+                                                              {{ room_area }}
+                                                        </td>
+                                                         <td>{{ mybuilding.location }}</td>
+                                                        {% set roomno = 0 %}
+                                                        {#  {% if  totalbuildings %}
+                                                           {% for room in mybuilding.buildingRooms %}
+                                                                {% set roomno = roomno + 1 %}
+                                                                <td>   {{ room }}</td>
+                                                           {% endfor %}
+                                                           {% endif %}#}
+
+                                                        
+                                                        {#<td>{{ mybuilding.description }}</td>
+                                                        <td>{{ mybuilding.location }}</td>#}
+                                                        <td>
+                                                            <a class=" " data-toggle="modal" data-target="#myGpsModal">
+                                                            <i class="ace-icon fa fa-eye bigger-110 blue"></i>
+                                                            {% trans %}
+                                                                view{% endtrans %}</a>
+                                                         </td>
+
+
+                                                        <td>
+                                                            {% if is_granted('vw_gol_dtl') %}
+                                                                <a title="view details" style="margin-bottom:5px;" href="{{  path('building_show', {'id': mybuilding.id}) }}" class="btn btn-primary btn-sm">
+                                                                    <i class="fa fa-eye"></i>
+                                                                </a>
+                                                            {% endif %}
+
+                                                            {% if is_granted('edt_gol') %}
+
+
+                                                                <a title="edit" href="{{  path('building_edit', {'id': mybuilding.id}) }}" class="btn btn-warning btn-sm">
+                                                                    <i class="fa fa-edit"></i>
+                                                                </a>
+                                                            {% endif %}
+
+                                                        </td>
+
+                                                    </tr>
+                                                {% else %}
+                                                    <tr>
+                                                        <td colspan="8">no records found</td>
+                                                    </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                        {#							<div class="pull-right pagination" id="custompaginator">{{ knp_pagination_render(building) }}</div>#}
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{ form_start(form) }}
+                    <div id="myModal" class="modal fade" role="dialog">
+                        <div
+                            class="modal-dialog "style="width:1150px;">
+
+                            <!-- Modal content-->
+                            <div class="modal-content">
+                                <div class="modal-header bg-primary">
+                                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                    <h4 class="modal-title">New Building</h4>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="row">
+
+                                        {% for f in form  %}
+                                            {% if f != form._token %}
+                                                <div class="form-group col-md-4">
+                                                    <label>{{ form_label(f) }}</label>
+                                                    {{ form_widget(f) }}
+                                                </div>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <input class="btn btn-primary pull-right  " type="submit" value="{% trans %}Create{% endtrans %}"/>
+                                <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                    {{ form_end(form) }}
+                </div>
+                
+                 <div id="myGpsModal" class="modal fade" role="dialog">
+                        <div class="modal-dialog "style="width:1150px;">
+                            <!-- Modal content-->
+                            <div class="modal-content">
+                                <div class="modal-header bg-primary">
+                                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                    <h4 class="modal-title"> Building Location</h4>
+                                </div>
+                                <div class="modal-body">
+                                     <style>		  
+                                        #map { 
+                                              height: 900px;	
+                                              width: 1100px;			
+                                        }		  
+                                      </style>		
+                                      </head>	
+                                      <body>		
+                                      <div style="padding:10px">
+                                              <div id="map"></div>
+                                      </div>
+                                      <CTYPE html>
+                                      <html lang="en">
+                                      <head>
+                                              <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1"/>
+                                              <link rel="stylesheet" type="text/css" href="css/bootstrap.css"/>
+                                      </head>
+                                      <body class="bg-info">
+                                      <div class="col-md-3"></div>
+                                      <div class="col-md-6 well" style="background-color: #0BA9FD">
+                                          <div id="map" style="height:1000px; display:none;"></div>
+                                      </div>
+                                      <script src="js/jquery-3.2.1.min.js"></script>
+                                      <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA-AB-9XZd-iQby-bNLYPFyb0pR2Qw3orw&callback=initMap" async defer></script>	
+                                      <script>
+                                              var map;
+                                              function initMap() {
+                                                      map = new google.maps.Map(document.getElementById('map'), {
+                                                              center: {lat: 7.6843583 , lng: 36.8520445},
+                                                              zoom: 110
+                                                      });
+                                              }
+                                      </script>
+                                      </body>	
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <input class="btn btn-primary pull-right  " type="submit" value="{% trans %}Create{% endtrans %}"/>
+                                <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+         
+    {% endblock %}
+

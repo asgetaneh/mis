@@ -1,0 +1,214 @@
+{% extends "base.html.twig" %}
+{% block subTitle %}
+    <li class="">
+        <a href="#">{% trans %}EMIS{% endtrans %}</a>
+    </li>
+    <li class="active">
+        <a href="{{ path('building_room_index')}}">{% trans %}Building Room{% endtrans %}</a>
+    </li>
+{% endblock %}
+{% block body %}
+
+    <div class="row">
+        <div class="col-md-12 col-sm-12 widget-container-col" id="widget-container-col-8">
+            <div class="widget-box widget-color-blue" id="widget-box-8">
+                <div class="widget-header">
+                    <h5 class="widget-title bigger lighter">
+                        <strong> {% trans %} Building Room{% endtrans %}</strong>
+                    </h5>
+
+                    <div class="widget-toolbar"></div>
+
+                    <div class="widget-toolbar">
+                        <span class="badge badge-info">
+                            {% trans %}Total{% endtrans %}
+                            :
+                            <strong>{{building_rooms.getTotalItemCount() }}</strong>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="widget-body">
+                    <div class="widget-toolbox" id="widget-toolbox-1">
+                        <div class="btn-toolbar">
+                            <div class="btn-group">
+                                {% if is_granted('ad_gol') %}
+
+
+                                    <a class="btn btn-primary btn-sm btn-white btn-round" data-toggle="modal" data-target="#myModal">
+                                        <i class="ace-icon fa fa-plus bigger-110 blue"></i>
+                                        {% trans %}
+                                            Add new{% endtrans %}</a>
+                                            <a  class="btn btn-info btn-sm btn-white btn-round pull-right" href="{{ path('building_index') }}"><i class="ace-icon fa fa fa-building-o  bigger-110 blue"></i>Building List</a>
+                                            <a  class="btn btn-info btn-sm btn-white btn-round pull-right" href="{{ path('building_room_purpose_index') }}">Building Room Purpose</a>
+                                            {% endif %}
+                                               
+                                        </div>
+
+
+                                    </div>
+                                </div>
+
+                                <div class="widget-main padding-16">
+                                    <div class="row">
+                                        <div class="search-area well col-md-12">
+                                            <div class="row" style="margin-bottom:5px;">
+                                                    {{ form_start(filterform,{'attr': {'role':'form','class':'' }}) }}
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                                {{ form_label(filterform.building,'Building') }}
+                                                                {{ form_widget(filterform.building,{'attr':{'class':'select2 form-control','data-placeholder':'chose building' }}) }}
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                            <div class="form-group">
+                                                                    {{ form_label(filterform.building_room_purpose,'BuildingRoomPurpose') }}
+                                                                    {{ form_widget(filterform.building_room_purpose,{'attr':{'class':'select2 form-control','data-placeholder':'chose building room purpose' }}) }}
+                                                            </div>
+                                                    </div>
+
+                                                    <div class="col-md-3">
+                                                            <div class="form-group" style="margin-top:25px;">
+                                                                    <input type="submit" class="btn btn-primary btn-sm " value="{% trans %}Filter{% endtrans %} ">
+                                                            </div>
+                                                    </div>
+                                                    {{ form_end(filterform) }}
+                                            </div>
+                                        </div>
+                                </div>
+
+                                    <div class="table-responsive">
+                                        {#<form class="form-inline" method="post" style="display:inline;">
+
+                                            <div class="input-group">
+                                                <input type="text" class="form-control" name="search" placeholder="search"/>
+                                                <div class="input-group-btn">
+                                                    <button type="submit" class="btn btn-default no-border btn-sm">
+                                                        <i class="ace-icon fa fa-search icon-on-right bigger-110"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </form>#}
+
+                                        <table class="table table-striped table-bordered table-hover" style="margin-top:10px;">
+                                            <thead>
+                                                <tr>
+                                                    <th>#</th>
+                                                    <th>Name</th>
+                                                    <th>Code</th>
+                                                    <th>Area</th>
+                                                    <th>used For</th>
+                                                    <th>Number of sit</th>
+                                                    <th>Room Floor</th>
+                                                    <th>Is usable</th>
+                                                    <th>actions</th>
+                                                </tr>
+                                                <tr>
+                                                    <th >{{building_rooms.getTotalItemCount() }}</th>
+                                                     <th colspan="4">Total</th>
+                                                     <th colspan="4" id="noofsit"></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                 {% set room_numberOfSit = 0 %}
+                                                {% set count =  building_rooms.getItemNumberPerPage() * (building_rooms.getCurrentPageNumber() -1) %}
+
+                                                {% for building_room in building_rooms %}
+                                                        {% set count =  count+1 %}
+                                                     <tr>
+                                                        <td>{{ count }}</td>
+                                                        <td>{{ building_room.name }}</td>
+                                                        <td>{{ building_room.code }}</td>
+                                                        <td>{{ building_room.area }}</td>
+                                                        <td>{{ building_room.buildingroompurpose }}</td>
+                                                        <td>{{ building_room.numberOfSit }}</td>
+                                                        <td>{{ building_room.buildingfloor }}</td>
+                                                        <td>{{ building_room.isUsable ? 'Yes' : 'No' }}</td>
+                                                        <td>
+                                                             {% if is_granted('vw_gol_dtl') %}
+                                                                <a title="view details" style="margin-bottom:5px;" href="{{ path('building_room_show', {'id': building_room.id}) }}" class="btn btn-primary btn-sm">
+                                                                    <i class="fa fa-eye"></i>
+                                                                </a>
+                                                            {% endif %}
+
+                                                            {% if is_granted('edt_gol') %}
+
+
+                                                                <a title="edit" href="{{ path('building_room_edit', {'id': building_room.id}) }}" class="btn btn-warning btn-sm">
+                                                                    <i class="fa fa-edit"></i>
+                                                                </a>
+                                                            {% endif %}
+                                                        </td>
+                                                    </tr>
+                                                    
+                                                {% else %}
+                                                    <tr>
+                                                        <td colspan="7">no records found</td>
+                                                    </tr>
+                                                {% endfor %}
+                                                {% for building_room in building_rooms %}
+                                                          {% set room_numberOfSit = room_numberOfSit+building_room.numberOfSit %}
+                                                   {% endfor %}
+                                               
+                                            <script>
+                                                document.getElementById("noofsit").innerHTML = {{ room_numberOfSit }};
+                                            </script>
+ 
+                                            </tbody>
+                                        </table>
+                                        <div class="pull-right pagination" id="custompaginator">{{ knp_pagination_render(building_rooms) }}</div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                
+                    {{ form_start(form) }}
+                    <div id="myModal" class="modal fade" role="dialog">
+                        <div
+                            class="modal-dialog "style="width:1150px;">
+
+                            <!-- Modal content-->
+                            <div class="modal-content">
+                                <div class="modal-header bg-primary">
+                                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                    <h4 class="modal-title">New Building</h4>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="row">
+
+                                        {% for f in form  %}
+                                            {% if f != form._token %}
+                                                <div class="form-group col-md-4">
+                                                    <label>{{ form_label(f) }}</label>
+                                                    {{ form_widget(f) }}
+                                                </div>
+
+                                            {% endif %}
+
+                                        {% endfor %}
+                                    </div>
+                                    {# {% if edit %}
+                                                                                                    <input hidden name="edit" value="{{country.id}}">
+                                                                                                    {% endif %} #}
+
+
+                                </div>
+
+
+                            </div>
+                            <div class="modal-footer">
+                                <input class="btn btn-primary pull-right  " type="submit" value="{% trans %}Create{% endtrans %}"/>
+                                <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
+
+                            </div>
+                        </div>
+
+                    </div>
+                    {{ form_end(form) }}
+                </div>
+
+
+                    {% endblock %}
+
